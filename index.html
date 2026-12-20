@@ -1,146 +1,26 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#180d20">
-<meta name="description" content="Una sorpresa especial para Meriem">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Meriem Birthday ❤️</title>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#54234f"><title>Meriem Birthday ❤️</title>
 <style>
-:root{--pink:#ff5ca8;--gold:#ffd66b;--glass:rgba(255,255,255,.09)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% 20%,#512044 0,#24122d 42%,#100b18 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:45px 45px;opacity:.16}
-main{width:min(720px,100%);margin:auto;padding:28px 18px 48px;text-align:center;position:relative}
-.top{margin-top:5vh;color:var(--gold);font-size:.78rem;letter-spacing:.25em;font-weight:800}
-h1{font-family:Georgia,serif;font-size:clamp(3.2rem,13vw,6rem);line-height:1;margin:24px 0 12px;background:linear-gradient(90deg,#ff80b5,#ffe18b,#ff80b5);background-clip:text;color:transparent;text-shadow:0 8px 35px #ff5ca833}
-.subtitle{color:#ead9e9;margin:0 auto 28px;max-width:420px}
-.panel{background:var(--glass);border:1px solid #ffffff27;border-radius:25px;padding:22px 14px;backdrop-filter:blur(12px);box-shadow:0 15px 50px #0003}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0}
-.unit{padding:16px 5px;border-radius:17px;background:#ffffff12;border:1px solid #ffffff20}
-.num{font-size:clamp(1.7rem,7vw,2.5rem);font-weight:750;font-variant-numeric:tabular-nums}
-.unit small{display:block;color:#d9bfd5;font-weight:800;letter-spacing:.12em;font-size:.68rem;margin-top:3px}
-button{border:0;border-radius:999px;padding:14px 22px;font-size:1rem;font-weight:750;color:#fff;background:linear-gradient(100deg,#ff579e,#b94de0);box-shadow:0 8px 25px #e54a9a44;cursor:pointer;margin:7px}
-button.secondary{background:#ffffff16;border:1px solid #ffffff30;box-shadow:none}
-section{margin-top:20px}
-h2{font-family:Georgia,serif;color:#ffcae2;font-size:1.7rem;margin:4px 0 12px}
-.message{line-height:1.75;color:#f6eaf4}
-.hidden{display:none!important}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.photo{min-height:115px;border:1px dashed #ffffff70;border-radius:16px;display:grid;place-items:center;color:#e8cde4;background:#ffffff0b;overflow:hidden;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.photo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-textarea,input[type=date]{width:100%;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:white;padding:12px;font:inherit}
-textarea{min-height:105px;resize:vertical}
-footer{color:#bda9bd;font-size:.78rem;margin-top:28px}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
-.heart{font-size:1.6rem;animation:pulse 1.4s infinite alternate;display:inline-block}
-@keyframes pulse{to{transform:scale(1.25)}}
-@media(max-width:390px){.countdown{gap:6px}.unit{padding:13px 2px}.num{font-size:1.55rem}}
-</style>
-</head>
-<body>
-<canvas id="confetti"></canvas>
-<main>
-  <div class="top">UNA SORPRESA ESPECIAL</div>
-  <div class="heart">❤️</div>
-  <h1>Meriem</h1>
-  <p class="subtitle">Cada día falta menos para celebrar a alguien increíble.</p>
-
-  <div class="panel">
-    <h2>Cuenta regresiva</h2>
-    <div class="countdown">
-      <div class="unit"><div class="num" id="days">—</div><small>DÍAS</small></div>
-      <div class="unit"><div class="num" id="hours">—</div><small>HORAS</small></div>
-      <div class="unit"><div class="num" id="mins">—</div><small>MIN</small></div>
-      <div class="unit"><div class="num" id="secs">—</div><small>SEG</small></div>
-    </div>
-    <label for="birthday" style="display:block;color:#e9d4e7;margin:8px 0">Fecha de cumpleaños de Meriem</label>
-    <input id="birthday" type="date">
-    <p id="dateHint" style="font-size:.8rem;color:#d6bfd4">¡Cuenta regresiva para el 22 de diciembre de 2026!</p>
-    <button id="fireworks">🎆 Lanzar fuegos artificiales</button>
-  </div>
-
-  <section class="panel">
-    <h2>Una carta para ti 💌</h2>
-    <p class="message" id="letter">Meriem, espero que tu día esté lleno de alegría, cariño y momentos preciosos. Gracias por todos los recuerdos y por ser una persona tan especial. ¡Que todos tus deseos se hagan realidad! ❤️</p>
-    <button class="secondary" id="editLetter">✏️ Personalizar la carta</button>
-    <div id="letterEditor" class="hidden">
-      <textarea id="letterText"></textarea>
-      <button id="saveLetter">Guardar carta</button>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Nuestros recuerdos 📸</h2>
-    <p class="message">Toca un recuadro para añadir una foto desde tu móvil.</p>
-    <div class="gallery">
-      <label class="photo">＋ Añadir foto<input type="file" accept="image/*" capture="environment"></label>
-      <label class="photo">＋ Añadir foto<input type="file" accept="image/*"></label>
-      <label class="photo">＋ Añadir foto<input type="file" accept="image/*"></label>
-      <label class="photo">＋ Añadir foto<input type="file" accept="image/*"></label>
-    </div>
-  </section>
-
-  <section>
-    <button id="surprise">🎁 Abrir mi sorpresa</button>
-    <div id="surpriseBox" class="panel hidden">
-      <h2>¡Feliz cumpleaños, Meriem! 🎂</h2>
-      <p class="message">Hoy toca sonreír, disfrutar y crear recuerdos nuevos. ¡Te mereces un año maravilloso! 💗</p>
-      <div style="font-size:2rem">🌷 ✨ 🎀 🥳 ✨ 🌷</div>
-    </div>
-  </section>
-  <footer>Hecho con ❤️ para Meriem · Meriem Birthday</footer>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const dateInput=$('birthday');
-const savedDate=localStorage.getItem('meriem-date');
-dateInput.value=savedDate || '2026-12-22';
-function nextBirthday(){
-  if(!dateInput.value) return null;
-  const [y,m,d]=dateInput.value.split('-').map(Number);
-  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  let target=new Date(today.getFullYear(),m-1,d,0,0,0);
-  if(target<today) target=new Date(today.getFullYear()+1,m-1,d,0,0,0);
-  return target;
-}
-function tick(){
- const target=nextBirthday();
- if(!target){$('days').textContent='—';$('hours').textContent='—';$('mins').textContent='—';$('secs').textContent='—';return;}
- const diff=Math.max(0,target-new Date());
- $('days').textContent=Math.floor(diff/86400000);
- $('hours').textContent=Math.floor(diff%86400000/3600000);
- $('mins').textContent=Math.floor(diff%3600000/60000);
- $('secs').textContent=Math.floor(diff%60000/1000);
- $('dateHint').textContent=diff===0?'¡Hoy es el cumpleaños de Meriem! 🎉':'La cuenta regresiva está activada.';
-}
-dateInput.addEventListener('change',()=>{localStorage.setItem('meriem-date',dateInput.value);tick()});
-tick();setInterval(tick,1000);
-$('editLetter').onclick=()=>{$('letterEditor').classList.toggle('hidden');$('letterText').value=$('letter').textContent};
-$('saveLetter').onclick=()=>{$('letter').textContent=$('letterText').value;localStorage.setItem('meriem-letter',$('letterText').value);$('letterEditor').classList.add('hidden')};
-const savedLetter=localStorage.getItem('meriem-letter');if(savedLetter)$('letter').textContent=savedLetter;
-$('surprise').onclick=()=>{$('surpriseBox').classList.toggle('hidden');burst()};
-const canvas=$('confetti'),ctx=canvas.getContext('2d');let bits=[];
-function resize(){canvas.width=innerWidth;canvas.height=innerHeight}addEventListener('resize',resize);resize();
-function burst(){
- const cx=innerWidth/2,cy=innerHeight*.42;
- for(let i=0;i<95;i++){let a=Math.random()*Math.PI*2,s=2+Math.random()*5;bits.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:75+Math.random()*25,r:2+Math.random()*3,h:Math.random()*360})}
-}
-$('fireworks').onclick=burst;
-function animate(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- bits=bits.filter(b=>b.life-->0);
- for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.035;b.vx*=.99;ctx.fillStyle=`hsl(${b.h},95%,70%)`;ctx.globalAlpha=Math.min(1,b.life/18);ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill()}
- ctx.globalAlpha=1;requestAnimationFrame(animate)
-}animate();
-document.querySelectorAll('.photo input').forEach(input=>input.addEventListener('change',e=>{
- const file=e.target.files[0];if(!file)return;
- const reader=new FileReader();reader.onload=()=>{const box=input.parentElement;let img=box.querySelector('img');if(!img){img=document.createElement('img');box.appendChild(img)}img.src=reader.result;box.firstChild.textContent='';};reader.readAsDataURL(file);
-}));
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js');
+*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;background:linear-gradient(145deg,#180d20,#54234f,#a34b79);color:white;font-family:Arial;text-align:center}main{max-width:620px;margin:auto}h1{color:#ffd6e6;font-family:Georgia;font-size:clamp(30px,8vw,42px)}h2{color:#ffd6e6}.panel{background:#ffffff18;border:1px solid #ffffff40;border-radius:22px;padding:24px;margin:20px 0}input{width:100%;max-width:320px;padding:14px;border:0;border-radius:12px;text-align:center;font-size:17px}button{padding:14px 22px;margin:10px;border:0;border-radius:25px;background:#ffb6d2;color:#421b39;font-weight:bold;font-size:16px}button:disabled{opacity:.5}.hidden{display:none!important}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.unit,.card{background:#ffffff20;border-radius:14px;padding:14px;margin:10px 0}.number{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#ffe0ed}.small,.note{font-size:12px;opacity:.9}
+</style></head><body><main>
+<section id="login" class="panel"><div style="font-size:30px">❤️</div><h1>Meriem Birthday</h1><p>Elige cómo quieres entrar</p>
+<h2>🔐 Con contraseña</h2><input id="password" type="password" placeholder="Introduce la contraseña" autocomplete="off"><br><button id="passwordButton">Entrar con contraseña</button><p id="passwordStatus"></p>
+<hr style="border-color:#ffffff40"><h2>📱 Con reconocimiento facial</h2><button id="biometricButton">Desbloquear con reconocimiento facial</button><p id="bioStatus" class="note">La autenticación facial real debe iniciarse desde Android/App Inventor.</p><p id="attemptStatus" class="note">Intentos fallidos: 0 de 5</p><p class="note">Tras 5 fallos se desactiva el acceso facial; la contraseña seguirá disponible. En una web pública, el código de la contraseña puede verse en el código fuente.</p></section>
+<section id="countdownScreen" class="hidden"><h1>¡Falta muy poco! 🎂</h1><h2>22 · 12 · 2026</h2><p>La sorpresa se descubrirá cuando llegue tu cumpleaños.</p><div class="countdown"><div class="unit"><div id="days" class="number">00</div><div class="small">DÍAS</div></div><div class="unit"><div id="hours" class="number">00</div><div class="small">HORAS</div></div><div class="unit"><div id="minutes" class="number">00</div><div class="small">MINUTOS</div></div><div class="unit"><div id="seconds" class="number">00</div><div class="small">SEGUNDOS</div></div></div>✨❤️✨</section>
+<section id="surprise" class="hidden"><h1>¡Feliz cumpleaños, Meriem! 🎂</h1><div class="panel"><h2>💌 Una carta para ti</h2><p>Hoy es un día muy especial. Te deseo muchísima felicidad, alegría y momentos inolvidables. Gracias por ser una persona tan especial. ¡Que todos tus deseos se hagan realidad!</p><p>Con mucho cariño. ❤️</p></div><div class="panel"><h2>🌷 Lo que más me gusta de ti</h2><div class="card">😊 Tu sonrisa y tu alegría.</div><div class="card">💖 Tu forma de ser.</div><div class="card">✨ Los buenos momentos que compartimos.</div><div class="card">🌸 Lo especial que eres.</div></div><div class="panel"><h2>📸 Recuerdos favoritos</h2><p>Las risas y los momentos compartidos que hacen especial nuestra amistad.</p></div><div class="panel"><h2>🎁 Mi deseo para ti</h2><p>Que este nuevo año esté lleno de sueños cumplidos, aventuras y felicidad.</p>❤️❤️❤️</div></section>
+</main><script>
+"use strict";
+const ACCESS_CODE="Meriem2013", BIRTHDAY=new Date(2026,11,22,0,0,0), MAX_FAILURES=5;
+let biometricFailures=0, biometricDisabled=false;
+function enterApp(){document.getElementById("login").classList.add("hidden");if(Date.now()>=BIRTHDAY.getTime())document.getElementById("surprise").classList.remove("hidden");else{document.getElementById("countdownScreen").classList.remove("hidden");updateCountdown();}}
+document.getElementById("passwordButton").addEventListener("click",()=>{const field=document.getElementById("password");if(field.value===ACCESS_CODE){document.getElementById("passwordStatus").textContent="Contraseña correcta ❤️";enterApp();}else{document.getElementById("passwordStatus").textContent="Contraseña incorrecta. Inténtalo otra vez.";field.value="";}});
+document.getElementById("biometricButton").addEventListener("click",()=>{if(!biometricDisabled)document.getElementById("bioStatus").textContent="La autenticación biométrica debe iniciarse desde App Inventor.";});
+/* App Inventor debe llamar a biometricSuccess() solo tras validación biométrica real. */
+window.biometricSuccess=()=>{if(!biometricDisabled)enterApp();};
+/* App Inventor debe llamar a biometricFailure() una vez por cada fallo confirmado. */
+window.biometricFailure=()=>{if(biometricDisabled)return;biometricFailures++;document.getElementById("attemptStatus").textContent="Intentos fallidos: "+biometricFailures+" de 5";if(biometricFailures>=MAX_FAILURES){biometricDisabled=true;const b=document.getElementById("biometricButton");b.disabled=true;b.textContent="Reconocimiento facial desactivado";document.getElementById("bioStatus").textContent="Acceso facial desactivado tras 5 fallos. Puedes entrar con la contraseña.";}else document.getElementById("bioStatus").textContent="No se ha podido verificar. Quedan "+(MAX_FAILURES-biometricFailures)+" intentos.";};
+function updateCountdown(){const left=BIRTHDAY.getTime()-Date.now();if(left<=0){document.getElementById("countdownScreen").classList.add("hidden");document.getElementById("surprise").classList.remove("hidden");return;}document.getElementById("days").textContent=String(Math.floor(left/86400000)).padStart(2,"0");document.getElementById("hours").textContent=String(Math.floor(left%86400000/3600000)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(left%3600000/60000)).padStart(2,"0");document.getElementById("seconds").textContent=String(Math.floor(left%60000/1000)).padStart(2,"0");}
+setInterval(updateCountdown,1000);updateCountdown();
 </script>
 </body>
 </html>
