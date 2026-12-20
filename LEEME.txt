@@ -1,0 +1,16 @@
+MERIEM BIRTHDAY ❤️ — APP INSTALABLE
+
+Archivos:
+- index.html: aplicación
+- manifest.json: configuración instalable
+- sw.js: funcionamiento sin conexión después de la primera visita
+- icons/: iconos de la app
+
+IMPORTANTE:
+Para instalarla como app Android, primero publica esta carpeta en un alojamiento HTTPS (por ejemplo, GitHub Pages o Netlify).
+Después abre la dirección publicada en Chrome Android:
+1. Pulsa ⋮ (menú).
+2. Elige "Instalar aplicación" o "Añadir a pantalla de inicio".
+3. Confirma.
+
+La primera vez, elige la fecha del cumpleaños dentro de la app. La fecha y la carta se guardan en ese dispositivo.
