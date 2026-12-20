@@ -1,26 +1,194 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#54234f"><title>Meriem Birthday ❤️</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#54234f">
+<title>Meriem Birthday ❤️</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;background:linear-gradient(145deg,#180d20,#54234f,#a34b79);color:white;font-family:Arial;text-align:center}main{max-width:620px;margin:auto}h1{color:#ffd6e6;font-family:Georgia;font-size:clamp(30px,8vw,42px)}h2{color:#ffd6e6}.panel{background:#ffffff18;border:1px solid #ffffff40;border-radius:22px;padding:24px;margin:20px 0}input{width:100%;max-width:320px;padding:14px;border:0;border-radius:12px;text-align:center;font-size:17px}button{padding:14px 22px;margin:10px;border:0;border-radius:25px;background:#ffb6d2;color:#421b39;font-weight:bold;font-size:16px}button:disabled{opacity:.5}.hidden{display:none!important}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.unit,.card{background:#ffffff20;border-radius:14px;padding:14px;margin:10px 0}.number{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#ffe0ed}.small,.note{font-size:12px;opacity:.9}
-</style></head><body><main>
-<section id="login" class="panel"><div style="font-size:30px">❤️</div><h1>Meriem Birthday</h1><p>Elige cómo quieres entrar</p>
-<h2>🔐 Con contraseña</h2><input id="password" type="password" placeholder="Introduce la contraseña" autocomplete="off"><br><button id="passwordButton">Entrar con contraseña</button><p id="passwordStatus"></p>
-<hr style="border-color:#ffffff40"><h2>📱 Con reconocimiento facial</h2><button id="biometricButton">Desbloquear con reconocimiento facial</button><p id="bioStatus" class="note">La autenticación facial real debe iniciarse desde Android/App Inventor.</p><p id="attemptStatus" class="note">Intentos fallidos: 0 de 5</p><p class="note">Tras 5 fallos se desactiva el acceso facial; la contraseña seguirá disponible. En una web pública, el código de la contraseña puede verse en el código fuente.</p></section>
-<section id="countdownScreen" class="hidden"><h1>¡Falta muy poco! 🎂</h1><h2>22 · 12 · 2026</h2><p>La sorpresa se descubrirá cuando llegue tu cumpleaños.</p><div class="countdown"><div class="unit"><div id="days" class="number">00</div><div class="small">DÍAS</div></div><div class="unit"><div id="hours" class="number">00</div><div class="small">HORAS</div></div><div class="unit"><div id="minutes" class="number">00</div><div class="small">MINUTOS</div></div><div class="unit"><div id="seconds" class="number">00</div><div class="small">SEGUNDOS</div></div></div>✨❤️✨</section>
-<section id="surprise" class="hidden"><h1>¡Feliz cumpleaños, Meriem! 🎂</h1><div class="panel"><h2>💌 Una carta para ti</h2><p>Hoy es un día muy especial. Te deseo muchísima felicidad, alegría y momentos inolvidables. Gracias por ser una persona tan especial. ¡Que todos tus deseos se hagan realidad!</p><p>Con mucho cariño. ❤️</p></div><div class="panel"><h2>🌷 Lo que más me gusta de ti</h2><div class="card">😊 Tu sonrisa y tu alegría.</div><div class="card">💖 Tu forma de ser.</div><div class="card">✨ Los buenos momentos que compartimos.</div><div class="card">🌸 Lo especial que eres.</div></div><div class="panel"><h2>📸 Recuerdos favoritos</h2><p>Las risas y los momentos compartidos que hacen especial nuestra amistad.</p></div><div class="panel"><h2>🎁 Mi deseo para ti</h2><p>Que este nuevo año esté lleno de sueños cumplidos, aventuras y felicidad.</p>❤️❤️❤️</div></section>
-</main><script>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;background:linear-gradient(145deg,#180d20,#54234f,#a34b79);color:#fff;font-family:Arial,sans-serif;text-align:center}
+main{width:100%;max-width:650px;margin:auto}
+h1{font-family:Georgia,serif;color:#ffd6e6;font-size:clamp(30px,8vw,44px)}
+h2{color:#ffd6e6}
+.panel{padding:24px;margin:18px 0;background:#ffffff18;border:1px solid #ffffff40;border-radius:22px;box-shadow:0 8px 30px #0003}
+input{width:100%;max-width:330px;padding:14px;border:0;border-radius:12px;font-size:17px;text-align:center}
+button{margin:9px;padding:14px 20px;border:0;border-radius:25px;background:#ffb6d2;color:#421b39;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.status,.note{font-size:13px;line-height:1.5;min-height:20px}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:25px 0}
+.unit{padding:15px 4px;background:#ffffff20;border-radius:15px}
+.number{font-size:clamp(24px,7vw,36px);font-weight:bold;color:#ffe0ed}
+.small{font-size:11px;letter-spacing:1px}
+.card{margin:12px 0;padding:17px;background:#ffffff20;border-radius:15px}
+hr{border:0;border-top:1px solid #ffffff40;margin:22px 0}
+</style>
+</head>
+<body>
+<main>
+  <!-- PANTALLA DE ACCESO -->
+  <section id="login" class="panel">
+    <div style="font-size:34px">❤️</div>
+    <h1>Meriem Birthday</h1>
+    <p>Elige cómo quieres entrar</p>
+
+    <h2>🔐 Contraseña</h2>
+    <input id="password" type="password" placeholder="Introduce la contraseña" autocomplete="off">
+    <br>
+    <button id="passwordButton" type="button">Entrar con contraseña</button>
+    <p id="passwordStatus" class="status" role="status"></p>
+
+    <hr>
+
+    <h2>📱 Reconocimiento facial</h2>
+    <button id="biometricButton" type="button">Entrar con reconocimiento facial</button>
+    <p id="bioStatus" class="status" role="status">Usa la autenticación biométrica del móvil desde App Inventor.</p>
+    <p id="attemptStatus" class="note">Intentos fallidos: 0 de 5</p>
+    <p class="note">Después de 5 fallos se desactiva el acceso facial. La contraseña seguirá disponible.</p>
+  </section>
+
+  <!-- SOLO SE VE LA CUENTA REGRESIVA DESPUÉS DE ENTRAR -->
+  <section id="countdownScreen" class="panel hidden">
+    <div style="font-size:34px">🎂</div>
+    <h1>¡Falta muy poco!</h1>
+    <h2>El cumpleaños de Meriem</h2>
+    <div class="countdown">
+      <div class="unit"><div id="days" class="number">00</div><div class="small">DÍAS</div></div>
+      <div class="unit"><div id="hours" class="number">00</div><div class="small">HORAS</div></div>
+      <div class="unit"><div id="minutes" class="number">00</div><div class="small">MINUTOS</div></div>
+      <div class="unit"><div id="seconds" class="number">00</div><div class="small">SEGUNDOS</div></div>
+    </div>
+    <p>La sorpresa aparecerá cuando llegue el 22 de diciembre de 2026. ❤️</p>
+  </section>
+
+  <!-- SORPRESA: APARECE AL TERMINAR LA CUENTA REGRESIVA -->
+  <section id="surprise" class="hidden">
+    <h1>¡Feliz cumpleaños, Meriem! 🎂</h1>
+    <p style="font-size:30px">🎉💗🎉</p>
+    <div class="panel">
+      <h2>💌 Una carta para ti</h2>
+      <p>Meriem, espero que tu día esté lleno de alegría, cariño y momentos preciosos. Gracias por todos los recuerdos y por ser una persona tan especial. ¡Que todos tus deseos se hagan realidad! ❤️</p>
+      <p>Con mucho cariño. ❤️</p>
+    </div>
+    <div class="panel">
+      <h2>🌷 Lo que más me gusta de ti</h2>
+      <div class="card">😊 Tu sonrisa y tu alegría.</div>
+      <div class="card">💖 Tu forma de ser.</div>
+      <div class="card">✨ Los buenos momentos que compartimos.</div>
+      <div class="card">🌸 Lo especial que eres.</div>
+    </div>
+    <div class="panel">
+      <h2>📸 Recuerdos favoritos</h2>
+      <p>Las risas, las conversaciones y los pequeños momentos que hacen especial nuestra amistad.</p>
+    </div>
+    <div class="panel">
+      <h2>🎁 Mi deseo para ti</h2>
+      <p>Que este nuevo año de vida esté lleno de sueños cumplidos, aventuras y muchísima felicidad.</p>
+      <p style="font-size:26px">❤️❤️❤️</p>
+    </div>
+  </section>
+</main>
+
+<script>
 "use strict";
-const ACCESS_CODE="Meriem2013", BIRTHDAY=new Date(2026,11,22,0,0,0), MAX_FAILURES=5;
-let biometricFailures=0, biometricDisabled=false;
-function enterApp(){document.getElementById("login").classList.add("hidden");if(Date.now()>=BIRTHDAY.getTime())document.getElementById("surprise").classList.remove("hidden");else{document.getElementById("countdownScreen").classList.remove("hidden");updateCountdown();}}
-document.getElementById("passwordButton").addEventListener("click",()=>{const field=document.getElementById("password");if(field.value===ACCESS_CODE){document.getElementById("passwordStatus").textContent="Contraseña correcta ❤️";enterApp();}else{document.getElementById("passwordStatus").textContent="Contraseña incorrecta. Inténtalo otra vez.";field.value="";}});
-document.getElementById("biometricButton").addEventListener("click",()=>{if(!biometricDisabled)document.getElementById("bioStatus").textContent="La autenticación biométrica debe iniciarse desde App Inventor.";});
-/* App Inventor debe llamar a biometricSuccess() solo tras validación biométrica real. */
-window.biometricSuccess=()=>{if(!biometricDisabled)enterApp();};
-/* App Inventor debe llamar a biometricFailure() una vez por cada fallo confirmado. */
-window.biometricFailure=()=>{if(biometricDisabled)return;biometricFailures++;document.getElementById("attemptStatus").textContent="Intentos fallidos: "+biometricFailures+" de 5";if(biometricFailures>=MAX_FAILURES){biometricDisabled=true;const b=document.getElementById("biometricButton");b.disabled=true;b.textContent="Reconocimiento facial desactivado";document.getElementById("bioStatus").textContent="Acceso facial desactivado tras 5 fallos. Puedes entrar con la contraseña.";}else document.getElementById("bioStatus").textContent="No se ha podido verificar. Quedan "+(MAX_FAILURES-biometricFailures)+" intentos.";};
-function updateCountdown(){const left=BIRTHDAY.getTime()-Date.now();if(left<=0){document.getElementById("countdownScreen").classList.add("hidden");document.getElementById("surprise").classList.remove("hidden");return;}document.getElementById("days").textContent=String(Math.floor(left/86400000)).padStart(2,"0");document.getElementById("hours").textContent=String(Math.floor(left%86400000/3600000)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(left%3600000/60000)).padStart(2,"0");document.getElementById("seconds").textContent=String(Math.floor(left%60000/1000)).padStart(2,"0");}
-setInterval(updateCountdown,1000);updateCountdown();
+
+/* CAMBIA ESTOS DATOS SI ALGÚN DÍA LOS NECESITAS */
+const ACCESS_PASSWORD = "Meriem2013";
+const BIRTHDAY = new Date(2026, 11, 22, 0, 0, 0); // 22 diciembre 2026
+const MAX_FACE_FAILURES = 5;
+
+let faceFailures = 0;
+let faceAccessDisabled = false;
+let hasEntered = false;
+
+const $ = id => document.getElementById(id);
+
+function enterAfterAuthentication() {
+  if (hasEntered) return;
+  hasEntered = true;
+  $("login").classList.add("hidden");
+
+  if (Date.now() >= BIRTHDAY.getTime()) {
+    $("surprise").classList.remove("hidden");
+  } else {
+    $("countdownScreen").classList.remove("hidden");
+    updateCountdown();
+  }
+}
+
+/* ACCESO CON CONTRASEÑA */
+$("passwordButton").addEventListener("click", () => {
+  if ($("password").value === ACCESS_PASSWORD) {
+    $("passwordStatus").textContent = "Contraseña correcta. ❤️";
+    enterAfterAuthentication();
+  } else {
+    $("passwordStatus").textContent = "Contraseña incorrecta. Inténtalo otra vez.";
+    $("password").value = "";
+  }
+});
+
+$("password").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("passwordButton").click();
+});
+
+/* ACCESO FACIAL
+   La web NO reconoce una cara por sí sola.
+   App Inventor/Android debe hacer la autenticación real y llamar
+   a biometricSuccess() si es correcta o biometricFailure() si falla.
+*/
+$("biometricButton").addEventListener("click", () => {
+  if (faceAccessDisabled) return;
+  $("bioStatus").textContent =
+    "Conecta aquí la autenticación biométrica de Android desde App Inventor.";
+});
+
+/* App Inventor llama a esta función cuando Android confirma el acceso correcto. */
+window.biometricSuccess = function() {
+  if (faceAccessDisabled || hasEntered) return;
+  enterAfterAuthentication();
+};
+
+/* App Inventor llama una vez por cada fallo biométrico confirmado. */
+window.biometricFailure = function() {
+  if (faceAccessDisabled) return;
+
+  faceFailures++;
+  $("attemptStatus").textContent =
+    "Intentos fallidos: " + faceFailures + " de " + MAX_FACE_FAILURES;
+
+  if (faceFailures >= MAX_FACE_FAILURES) {
+    faceAccessDisabled = true;
+    $("biometricButton").disabled = true;
+    $("biometricButton").textContent = "Reconocimiento facial desactivado";
+    $("bioStatus").textContent =
+      "Se ha desactivado el acceso facial después de 5 fallos. Puedes usar la contraseña.";
+  } else {
+    $("bioStatus").textContent =
+      "No se ha podido verificar. Te quedan " +
+      (MAX_FACE_FAILURES - faceFailures) + " intentos.";
+  }
+};
+
+/* CUENTA REGRESIVA */
+function updateCountdown() {
+  if (hasEntered && Date.now() >= BIRTHDAY.getTime()) {
+    $("countdownScreen").classList.add("hidden");
+    $("surprise").classList.remove("hidden");
+    return;
+  }
+
+  const remaining = BIRTHDAY.getTime() - Date.now();
+  if (remaining <= 0) return;
+
+  $("days").textContent = String(Math.floor(remaining / 86400000)).padStart(2, "0");
+  $("hours").textContent = String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, "0");
+  $("minutes").textContent = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
+  $("seconds").textContent = String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
