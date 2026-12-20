@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d32">
+<title>Feliz cumpleaños, Meriem</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#102820,#245c46);color:#fff;display:flex;justify-content:center;align-items:center;padding:20px}
+.card{width:100%;max-width:440px;background:#ffffff12;border:1px solid #ffffff30;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 12px 35px #0005}
+h1{color:#d8f5d8}h2{color:#bceac6}
+input,button{width:100%;padding:15px;margin-top:13px;border:0;border-radius:12px;font-size:16px}
+input{text-align:center}
+button{background:#a8e6b0;color:#143b2c;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.hidden{display:none}
+#contador{font-size:25px;font-weight:bold;line-height:1.7;margin:25px 0}
+.small{font-size:13px;color:#d4e9dc}
+hr{border:0;border-top:1px solid #ffffff30;margin:25px 0}
+.heart{font-size:40px;animation:latido 1.2s infinite}
+@keyframes latido{50%{transform:scale(1.2)}}
+.sorpresa{line-height:1.8;text-align:left;background:#ffffff12;padding:15px;border-radius:15px;margin-top:15px}
+</style>
+</head>
+<body>
+<main class="card">
+<section id="acceso">
+<h1>🎂 Meriem 🎂</h1>
+<p>Una sorpresa especial te espera...</p>
+<p>Introduce tu contraseña</p>
+<input id="password" type="password" placeholder="Tu contraseña" autocomplete="off">
+<button onclick="entrarPassword()">🔑 Entrar con contraseña</button>
+<hr>
+<p>O utiliza el reconocimiento facial</p>
+<button id="cara" onclick="entrarCara()">🔐 Reconocimiento facial</button>
+<p id="mensaje" class="small"></p>
+<p class="small">Puedes entrar con cualquiera de los dos métodos.</p>
+</section>
+
+<section id="cuenta" class="hidden">
+<h1>💚 Cuenta atrás 💚</h1>
+<p>¡Tu cumpleaños se acerca!</p>
+<div id="contador">Cargando...</div>
+<div class="heart">💚</div>
+<p>22 de diciembre de 2026</p>
+</section>
+
+<section id="sorpresa" class="hidden">
+<h1>🎉 ¡Feliz cumpleaños, Meriem! 🎉</h1>
+<div class="heart">❤️</div>
+<p>Hoy es un día muy especial.</p>
+<div class="sorpresa">
+<h2>💌 Una carta para ti</h2>
+Meriem, espero que hoy tengas un día maravilloso. Que nunca te falten motivos para sonreír y que todos tus sueños se vayan cumpliendo.
+Gracias por los momentos compartidos y por ser una persona tan especial.
+</div>
+<div class="sorpresa">
+<h2>💚 Lo que más me gusta de ti</h2>
+Tu forma de ser, tu alegría, tu personalidad y esa manera tan especial que tienes de hacer que los momentos sean inolvidables.
+</div>
+<div class="sorpresa">
+<h2>✨ Nuestros recuerdos favoritos</h2>
+Cada conversación, cada risa y cada momento compartido forman parte de recuerdos que siempre tendrán un lugar especial.
+</div>
+<div class="sorpresa">
+<h2>🎂 Mis deseos para ti</h2>
+Que tengas muchísima felicidad, salud, amistad y momentos preciosos. ¡Que este nuevo año sea increíble!
+</div>
+<h2>¡Feliz cumpleaños! ❤️</h2>
+</section>
+</main>
+
+<script>
+const CONTRASENA = "Meriem2013";
+const FECHA_CUMPLEANOS = new Date(2026, 11, 22, 0, 0, 0).getTime();
+let intentosCara = 0;
+const MAX_INTENTOS = 5;
+let caraDesactivada = false;
+
+function entrarPassword(){
+  const valor = document.getElementById("password").value;
+  if(valor === CONTRASENA){
+    abrirCuenta();
+  }else{
+    document.getElementById("mensaje").textContent = "Contraseña incorrecta. Inténtalo otra vez.";
+  }
+}
+
+function entrarCara(){
+  if(caraDesactivada){
+    document.getElementById("mensaje").textContent = "Reconocimiento facial desactivado. Utiliza la contraseña.";
+    return;
+  }
+  document.getElementById("mensaje").textContent = "El reconocimiento biométrico debe conectarse mediante App Inventor.";
+}
+
+function biometricFailure(){
+  if(caraDesactivada) return;
+  intentosCara++;
+  const restantes = MAX_INTENTOS - intentosCara;
+  if(intentosCara >= MAX_INTENTOS){
+    caraDesactivada = true;
+    document.getElementById("cara").disabled = true;
+    document.getElementById("mensaje").textContent = "Has alcanzado 5 intentos. El acceso facial está desactivado. Puedes usar la contraseña.";
+  }else{
+    document.getElementById("mensaje").textContent = "Verificación fallida. Intentos restantes: " + restantes;
+  }
+}
+
+function biometricSuccess(){
+  if(!caraDesactivada) abrirCuenta();
+}
+
+function abrirCuenta(){
+  document.getElementById("acceso").classList.add("hidden");
+  document.getElementById("sorpresa").classList.add("hidden");
+  document.getElementById("cuenta").classList.remove("hidden");
+  actualizarCuenta();
+}
+
+function actualizarCuenta(){
+  const diferencia = FECHA_CUMPLEANOS - Date.now();
+  if(diferencia <= 0){
+    document.getElementById("cuenta").classList.add("hidden");
+    document.getElementById("sorpresa").classList.remove("hidden");
+    return;
+  }
+  const dias = Math.floor(diferencia / 86400000);
+  const horas = Math.floor((diferencia % 86400000) / 3600000);
+  const minutos = Math.floor((diferencia % 3600000) / 60000);
+  const segundos = Math.floor((diferencia % 60000) / 1000);
+  document.getElementById("contador").innerHTML =
+    dias + " días<br>" + horas + " horas<br>" +
+    minutos + " minutos<br>" + segundos + " segundos";
+}
+
+setInterval(actualizarCuenta, 1000);
+window.biometricFailure = biometricFailure;
+window.biometricSuccess = biometricSuccess;
+</script>
+</body>
+</html>
